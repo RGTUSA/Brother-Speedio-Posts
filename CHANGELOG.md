@@ -4,6 +4,9 @@ All notable changes to this post set are documented in this file.
 
 ## 2026-10-02
 
+### `speedio RGT 2026 EXP E1017.cps` (2026-10-07)
+- **E1016/E1017** End of program: Z top with `G28 G91 Z0` (tool stays in), then **Y first** (`G53 G00 Y0`, table to the front), then X (Center at Door), then `G100 T<first tool>` with the table already parked. New property **Load first tool at program end** (default ON; OFF = no tool change at the end). Not yet posted / machine-tested.
+
 ### S-machine test post now `speedio RGT 2026 EXP E1015.cps` (repo root), tag **E1015**: Fusion sim clean on O1401 (Green)
 Production `speedio RGT 2026.cps` still unchanged. Each test version has the tag in its file name; older ones are in `reference/experimental/`. O1401 G-code from E1015 matches the RGTSPD-style moves (A always 0-359.999, short-way indexing).
 - **E1003** Tool break: no second `M05` after `M98 P8000` (M05 before it stays). **A0 before tool change / tool break** (property, default ON, 4th-axis machines only): `G28 G91 Z0` then `G00 A0.` so the machine matches the sim. Machine home X/Y properties (G53, used by the "Home" end position; Center at Door Y also uses Machine home Y). Ported from Autodesk 44242: G87 back-bore Z fix.
